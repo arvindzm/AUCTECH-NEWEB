@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { CtaBanner, StatsBand } from "@/components/sections/Blocks";
+import { StatsBand } from "@/components/sections/Blocks";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import CourseDesignCard, { type CourseDesignCardData } from "@/components/ui/course-design-cards";
 import { ButtonLink } from "@/components/ui/Button";
@@ -47,7 +48,12 @@ export default function AboutPage() {
         name: "About Auctech IT Solutions - Digital Marketing Agency in Lucknow",
         description: "Learn about Auctech IT Solutions, the leading digital marketing, SEO, and 3D walkthrough company based in Lucknow.",
         publisher: { "@type": "Organization", name: "Auctech IT Solutions" } }} />
-      <PageHero {...c.hero} title={c.hero.h1} crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+      <PageHero
+        {...c.hero}
+        title={c.hero.h1}
+        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        aside={<CircularExploreBadge />}
+      />
       <section className="py-20 sm:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
@@ -86,7 +92,45 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <CtaBanner title={company.footerCta.title} text={company.footerCta.text} primary={{ label: "Get a Free Quote", href: "/contact" }} />
     </>
+  );
+}
+
+function CircularExploreBadge() {
+  return (
+    <div className="relative -mt-4 flex size-[264px] shrink-0 items-center justify-center sm:size-[300px] lg:-mt-[50px] lg:size-[332px]">
+      <svg
+        viewBox="0 0 280 280"
+        aria-hidden="true"
+        className="absolute inset-0 size-full motion-safe:animate-[spin_20s_linear_infinite] will-change-transform"
+      >
+        <defs>
+          <path
+            id="about-hero-circle-path"
+            d="M 140, 140 m -108, 0 a 108,108 0 1,1 216,0 a 108,108 0 1,1 -216,0"
+          />
+        </defs>
+        <circle cx="140" cy="140" r="130" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <circle cx="140" cy="140" r="86" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <text fill="#ffffff" fontSize="12.5" fontWeight="700" letterSpacing="1.2">
+          <textPath href="#about-hero-circle-path" textLength="648" lengthAdjust="spacing">
+            Best Digital Marketing &amp; 3D Walkthrough Company in Lucknow.
+          </textPath>
+        </text>
+      </svg>
+
+      <Link
+        href="/service"
+        className="group relative z-10 flex size-[132px] flex-col items-center justify-center gap-1 rounded-full border border-white/25 bg-cta-gradient p-4 text-center text-white shadow-[0_12px_36px_rgba(230,0,122,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_44px_rgba(230,0,122,0.65)] active:scale-95 sm:size-[148px] lg:size-[160px]"
+      >
+        <ArrowUpRight
+          aria-hidden
+          className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
+        <span className="text-xs font-extrabold uppercase tracking-wider leading-tight sm:text-sm">
+          Explore Services
+        </span>
+      </Link>
+    </div>
   );
 }

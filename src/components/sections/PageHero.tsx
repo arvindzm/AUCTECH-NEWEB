@@ -4,8 +4,8 @@ import { AccentText, Eyebrow } from "@/components/ui/SectionHeading";
 
 export interface Crumb { label: string; href?: string }
 
-export function PageHero({ eyebrow, title, accent, sub, crumbs, children }: {
-  eyebrow?: string; title: string; accent?: string; sub?: string; crumbs: Crumb[]; children?: React.ReactNode;
+export function PageHero({ eyebrow, title, accent, sub, crumbs, aside, children }: {
+  eyebrow?: string; title: string; accent?: string; sub?: string; crumbs: Crumb[]; aside?: React.ReactNode; children?: React.ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden hero-mesh pb-16 pt-36 text-white sm:pb-20 sm:pt-44">
@@ -22,13 +22,16 @@ export function PageHero({ eyebrow, title, accent, sub, crumbs, children }: {
             ))}
           </ol>
         </nav>
-        <div className="mt-6 max-w-3xl">
-          {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
-          <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] !text-white sm:text-5xl lg:text-6xl">
-            <AccentText text={title} accent={accent} light />
-          </h1>
-          {sub && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{sub}</p>}
-          {children}
+        <div className={aside ? "mt-6 grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-12" : "mt-6 max-w-3xl"}>
+          <div className={aside ? "max-w-3xl" : undefined}>
+            {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] !text-white sm:text-5xl lg:text-6xl">
+              <AccentText text={title} accent={accent} light />
+            </h1>
+            {sub && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{sub}</p>}
+            {children}
+          </div>
+          {aside && <div className="flex justify-center lg:justify-end">{aside}</div>}
         </div>
       </div>
     </section>
