@@ -16,11 +16,47 @@ const FRAG_SRC = `
 precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_tex;
+uniform vec2 u_texSize;
 uniform float u_yaw;
 uniform float u_pitch;
 uniform float u_fov;
 uniform float u_aspect;
 const float PI = 3.14159265359;
+
+vec4 cubic(float v) {
+  vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v;
+  vec4 s = n * n * n;
+  float x = s.x;
+  float y = s.y - 4.0 * s.x;
+  float z = s.z - 4.0 * s.y + 6.0 * s.x;
+  float w = 6.0 - x - y - z;
+  return vec4(x, y, z, w) * (1.0 / 6.0);
+}
+
+vec4 sampleBicubic(sampler2D tex, vec2 texCoords) {
+  vec2 texSize = max(u_texSize, vec2(1.0));
+  vec2 invTexSize = 1.0 / texSize;
+  texCoords = texCoords * texSize - 0.5;
+  vec2 fxy = fract(texCoords);
+  texCoords -= fxy;
+
+  vec4 xcubic = cubic(fxy.x);
+  vec4 ycubic = cubic(fxy.y);
+
+  vec4 c = texCoords.xxyy + vec2(-0.5, 1.5).xyxy;
+  vec4 s = vec4(xcubic.xz + xcubic.yw, ycubic.xz + ycubic.yw);
+  vec4 offset = c + vec4(xcubic.yw, ycubic.yw) / s;
+  offset *= invTexSize.xxyy;
+
+  vec4 s0 = texture2D(tex, offset.xz);
+  vec4 s1 = texture2D(tex, offset.yz);
+  vec4 s2 = texture2D(tex, offset.xw);
+  vec4 s3 = texture2D(tex, offset.yw);
+
+  float sx = s.x / (s.x + s.y);
+  float sy = s.z / (s.z + s.w);
+  return mix(mix(s3, s2, sx), mix(s1, s0, sx), sy);
+}
 
 void main() {
   float halfTan = tan(u_fov * 0.5);
@@ -38,7 +74,16 @@ void main() {
   float lat = asin(clamp(w.y, -1.0, 1.0));
   vec2 eqUv = vec2(0.5 + lon / (2.0 * PI), 0.5 - lat / PI);
 
-  gl_FragColor = texture2D(u_tex, eqUv);
+  vec4 center = sampleBicubic(u_tex, eqUv);
+  vec2 px = 1.0 / max(u_texSize, vec2(1.0));
+  vec4 blur = (
+    texture2D(u_tex, eqUv + vec2(px.x, 0.0)) +
+    texture2D(u_tex, eqUv - vec2(px.x, 0.0)) +
+    texture2D(u_tex, eqUv + vec2(0.0, px.y)) +
+    texture2D(u_tex, eqUv - vec2(0.0, px.y))
+  ) * 0.25;
+
+  gl_FragColor = clamp(center + (center - blur) * 0.45, 0.0, 1.0);
 }
 `;
 
@@ -61,7 +106,7 @@ export function PanoramaViewer360({ src, alt }: { src: string; alt: string }) {
   const viewRef = useRef({
     yaw: 0.35,
     pitch: -0.18,
-    fov: (72 * Math.PI) / 180,
+    fov: (86 * Math.PI) / 180,
     dragging: false,
     lastX: 0,
     lastY: 0,
@@ -139,6 +184,7 @@ export function PanoramaViewer360({ src, alt }: { src: string; alt: string }) {
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
     const uTex = gl.getUniformLocation(program, "u_tex");
+    const uTexSize = gl.getUniformLocation(program, "u_texSize");
     const uYaw = gl.getUniformLocation(program, "u_yaw");
     const uPitch = gl.getUniformLocation(program, "u_pitch");
     const uFov = gl.getUniformLocation(program, "u_fov");
@@ -153,12 +199,16 @@ export function PanoramaViewer360({ src, alt }: { src: string; alt: string }) {
 
     let disposed = false;
     let textureReady = false;
+    let texWidth = 1024;
+    let texHeight = 512;
     let rafId = 0;
 
     const img = new window.Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
       if (disposed) return;
+      texWidth = img.naturalWidth || 1024;
+      texHeight = img.naturalHeight || 512;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       textureReady = true;
@@ -196,6 +246,7 @@ export function PanoramaViewer360({ src, alt }: { src: string; alt: string }) {
 
       if (textureReady) {
         gl.uniform1i(uTex, 0);
+        gl.uniform2f(uTexSize, texWidth, texHeight);
         gl.uniform1f(uYaw, viewRef.current.yaw);
         gl.uniform1f(uPitch, viewRef.current.pitch);
         gl.uniform1f(uFov, viewRef.current.fov);
@@ -258,7 +309,7 @@ export function PanoramaViewer360({ src, alt }: { src: string; alt: string }) {
   const resetView = () => {
     viewRef.current.yaw = 0.35;
     viewRef.current.pitch = -0.18;
-    viewRef.current.fov = (72 * Math.PI) / 180;
+    viewRef.current.fov = (86 * Math.PI) / 180;
   };
 
   const toggleFullscreen = async () => {
