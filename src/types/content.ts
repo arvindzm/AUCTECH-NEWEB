@@ -11,7 +11,7 @@ export interface PageMetaSource {
   canonical?: string;
 }
 
-export interface ImageRef { src: string; alt: string }
+export interface ImageRef { src: string; alt: string; mode?: "panorama360" }
 export interface LinkRef { label: string; href: string }
 export interface Stat { value: string; label: string }
 export interface Card { title: string; text: string }

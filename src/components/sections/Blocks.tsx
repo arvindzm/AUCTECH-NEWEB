@@ -6,6 +6,7 @@ import {
 import { AccentText, Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { PanoramaViewer360 } from "@/components/ui/PanoramaViewer360";
 import { assetPath } from "@/lib/site";
 import type { Card, ImageRef, LinkRef, SectionBlock, Stat } from "@/types/content";
 import { cn } from "@/lib/cn";
@@ -21,7 +22,11 @@ export function IntroSplit({ label, h2, accent, paras, image, cta }: { label?: s
           <Reveal className="relative">
             <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-brand-gradient opacity-15 blur-xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface shadow-card">
-              <Image src={assetPath(image.src)} alt={image.alt} width={1200} height={900} sizes="(min-width:1024px) 600px, 100vw" className="h-auto w-full object-cover" />
+              {image.mode === "panorama360" ? (
+                <PanoramaViewer360 src={assetPath(image.src)} alt={image.alt} />
+              ) : (
+                <Image src={assetPath(image.src)} alt={image.alt} width={1200} height={900} sizes="(min-width:1024px) 600px, 100vw" className="h-auto w-full object-cover" />
+              )}
             </div>
           </Reveal>
         )}

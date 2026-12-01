@@ -69,7 +69,16 @@ export default function AboutPage() {
             <div className="relative">
               <p className="text-sm font-bold uppercase tracking-widest text-brand-200">Our Services</p>
               <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                {services.map((s) => <li key={s.key}><a href={s.href} className="block rounded-xl bg-white/[0.06] px-3 py-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/15">{s.navLabel}</a></li>)}
+                {services.map((s) => (
+                  <li key={s.key}>
+                    <a
+                      href={s.href}
+                      className="relative block rounded-lg border border-white/15 bg-white/10 px-6 py-2 text-sm font-semibold text-white shadow-md backdrop-blur-sm transform transition-transform duration-300 hover:z-10 hover:scale-125 hover:bg-white/20 hover:shadow-xl"
+                    >
+                      {s.navLabel}
+                    </a>
+                  </li>
+                ))}
               </ul>
               <ButtonLink href={`tel:${company.phonePrimary.tel}`} variant="gradient" className="mt-6 w-full">Call {company.phonePrimary.display}</ButtonLink>
             </div>
@@ -98,7 +107,7 @@ export default function AboutPage() {
 
 function CircularExploreBadge() {
   return (
-    <div className="relative -mt-4 flex size-[264px] shrink-0 items-center justify-center sm:size-[300px] lg:-mt-[50px] lg:size-[332px]">
+    <div className="relative flex size-[128px] shrink-0 items-center justify-center sm:size-[200px] lg:-mt-[30px] lg:size-[280px]">
       <svg
         viewBox="0 0 280 280"
         aria-hidden="true"
@@ -121,13 +130,13 @@ function CircularExploreBadge() {
 
       <Link
         href="/service"
-        className="group relative z-10 flex size-[132px] flex-col items-center justify-center gap-1 rounded-full border border-white/25 bg-cta-gradient p-4 text-center text-white shadow-[0_12px_36px_rgba(230,0,122,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_44px_rgba(230,0,122,0.65)] active:scale-95 sm:size-[148px] lg:size-[160px]"
+        className="group relative z-10 flex size-[66px] flex-col items-center justify-center gap-0.5 rounded-full border border-white/25 bg-cta-gradient p-1.5 text-center text-white shadow-[0_12px_36px_rgba(230,0,122,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_16px_44px_rgba(230,0,122,0.65)] active:scale-95 sm:size-[100px] sm:gap-1 sm:p-3 lg:size-[136px] lg:p-4"
       >
         <ArrowUpRight
           aria-hidden
-          className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4 lg:size-5"
         />
-        <span className="text-xs font-extrabold uppercase tracking-wider leading-tight sm:text-sm">
+        <span className="text-[9px] font-extrabold uppercase tracking-wider leading-tight sm:text-xs lg:text-sm">
           Explore Services
         </span>
       </Link>
