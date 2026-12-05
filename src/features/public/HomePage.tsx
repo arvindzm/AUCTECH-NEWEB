@@ -35,19 +35,14 @@ export function HomePage() {
         <WalkthroughBackdrop3D />
         <div className="container-x relative z-10 grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="relative mx-auto w-full max-w-lg lg:max-w-none">
-            <div className="relative aspect-[648/776] w-full overflow-hidden rounded-[2rem] shadow-card bg-[#0f0f14] border border-white/15">
-              <video
-                src={assetPath(home.about.video?.src || "img/Statue_360_Smooth.mp4")}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="absolute left-0 w-full max-w-none object-cover"
-                style={{
-                  top: "-70px",
-                  height: "calc(100% + 100px)",
-                }}
+            <div className="relative aspect-[648/776] w-full overflow-hidden rounded-[2rem] bg-transparent">
+              <Image
+                src={assetPath("img/statue-about.png")}
+                alt={home.about.video?.alt || "Lucknow's #1 3D Walkthrough Company"}
+                fill
+                sizes="(min-width:1024px) 600px, (min-width:640px) 512px, 100vw"
+                className="object-contain object-center"
+                priority
               />
             </div>
             <div className="absolute -bottom-6 right-6 rounded-2xl border border-[#E6007A]/40 bg-[#280146] px-6 py-5 text-white shadow-lift z-10">
