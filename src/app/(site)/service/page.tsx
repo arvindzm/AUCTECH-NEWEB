@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
+import { ServicesHeroGravity } from "@/components/sections/ServicesHeroGravity";
+import { ServicesHeroRainBoxes } from "@/components/sections/ServicesHeroRainBoxes";
 import { CtaBanner } from "@/components/sections/Blocks";
 import { Reveal } from "@/components/ui/Reveal";
 import { corePages } from "@/content/core-pages";
@@ -16,7 +18,10 @@ export default function ServicesPage() {
   const h = corePages.services.hero;
   return (
     <>
-      <PageHero {...h} title={h.h1} crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+      <ServicesHeroGravity>
+        <PageHero {...h} title={h.h1} crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+        <ServicesHeroRainBoxes />
+      </ServicesHeroGravity>
       <section className="py-20 sm:py-24">
         <div className="container-x">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
