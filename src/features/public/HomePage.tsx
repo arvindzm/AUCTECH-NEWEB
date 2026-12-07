@@ -11,6 +11,7 @@ import { ExpertiseFocusCarousel3D } from "@/components/sections/ExpertiseFocusCa
 import { AdvertisingVisual3D } from "@/components/sections/AdvertisingVisual3D";
 import { WalkthroughBackdrop3D } from "@/components/sections/WalkthroughBackdrop3D";
 import { ShowcaseStatsScroll } from "@/components/sections/ShowcaseStatsScroll";
+import { HomeStackedScroll } from "@/components/sections/HomeStackedScroll";
 import { allTestimonials, cities, portfolioItems } from "@/lib/content";
 import { assetPath, contentApprovals } from "@/lib/site";
 
@@ -18,9 +19,9 @@ export function HomePage() {
   const featured = portfolioItems.filter((p) => p.category === "3d-walkthrough").slice(0, 8);
   const testimonials = contentApprovals.testimonials ? allTestimonials.filter((t) => t.status === "approved") : [];
   return (
-    <>
+    <HomeStackedScroll>
       {/* HERO: FULL-SCREEN CINEMATIC SHOWREEL (Navbar Floats Over It) */}
-      <section className="relative w-full overflow-hidden bg-black p-0 m-0">
+      <section data-stack-section className="relative w-full overflow-hidden bg-black p-0 m-0">
         <h1 className="sr-only">
           {home.hero.h1} — {home.hero.sub}
         </h1>
@@ -28,10 +29,12 @@ export function HomePage() {
       </section>
 
       {/* SHOWCASE -> STATS SCROLL TRANSITION */}
-      <ShowcaseStatsScroll showcase={home.showcase} stats={home.stats} />
+      <div data-stack-section className="bg-white pb-16 sm:pb-20">
+        <ShowcaseStatsScroll showcase={home.showcase} stats={home.stats} />
+      </div>
 
       {/* ABOUT */}
-      <section className="relative mt-16 overflow-hidden bg-[#39025F] py-20 text-white sm:mt-20 sm:py-24">
+      <section data-stack-section className="relative overflow-hidden bg-[#39025F] py-20 text-white sm:py-24">
         <WalkthroughBackdrop3D />
         <div className="container-x relative z-10 grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="relative mx-auto w-full max-w-lg lg:max-w-none">
@@ -62,7 +65,7 @@ export function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-surface py-20 sm:py-24">
+      <section data-stack-section className="bg-surface py-20 sm:py-24">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading align="left" eyebrow={home.services.label} title={home.services.h2} accent={home.services.accent} desc={home.services.desc} />
@@ -91,7 +94,7 @@ export function HomePage() {
       </section>
 
       {/* WHY */}
-      <section className="relative overflow-hidden bg-[#39025F] py-12 text-white sm:py-16 lg:py-20">
+      <section data-stack-section className="relative overflow-hidden bg-[#39025F] py-12 text-white sm:py-16 lg:py-20">
         <AdvertisingVisual3D alt={home.why.image.alt} />
         <div className="container-x pointer-events-none relative z-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <Reveal className="pointer-events-auto order-2 lg:order-1">
@@ -107,7 +110,7 @@ export function HomePage() {
       </section>
 
       {/* EXPERTISE */}
-      <section className="bg-surface pt-20 pb-10 sm:pt-24 sm:pb-12 overflow-hidden">
+      <section data-stack-section className="bg-surface pt-20 pb-10 sm:pt-24 sm:pb-12 overflow-hidden">
         <div className="container-x">
           <SectionHeading eyebrow={home.expertise.label} title={home.expertise.h2} accent={home.expertise.accent} desc={home.expertise.desc} />
           <ExpertiseFocusCarousel3D items={home.expertise.items} />
@@ -115,7 +118,7 @@ export function HomePage() {
       </section>
 
       {/* PORTFOLIO */}
-      <section className="pt-6 pb-20 sm:pt-8 sm:pb-24">
+      <section data-stack-section className="bg-white pt-6 pb-20 sm:pt-8 sm:pb-24">
         <div className="container-x">
           <SectionHeading eyebrow={home.portfolio.label} title={home.portfolio.h2} accent={home.portfolio.accent} desc={home.portfolio.desc} />
           <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -134,7 +137,7 @@ export function HomePage() {
       </section>
 
       {/* WHAT WE OFFER */}
-      <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
+      <section data-stack-section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
         <div aria-hidden className="absolute inset-0 grid-lines" />
         <div className="container-x relative">
           <SectionHeading tone="light" eyebrow={home.offer.label} title={home.offer.h2} accent={home.offer.accent} />
@@ -155,7 +158,7 @@ export function HomePage() {
 
       {/* TESTIMONIALS — rendered only once approved (contentApprovals.testimonials) */}
       {testimonials.length > 0 && (
-        <section className="py-20 sm:py-24">
+        <section data-stack-section className="bg-white py-20 sm:py-24">
           <div className="container-x">
             <SectionHeading eyebrow={home.testimonials.label} title={home.testimonials.h2} accent={home.testimonials.accent} />
             <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -173,7 +176,7 @@ export function HomePage() {
       )}
 
       {/* CITIES */}
-      <section className="py-20">
+      <section data-stack-section className="bg-white py-20">
         <div className="container-x">
           <SectionHeading title="Top Cities We Serve" accent="Cities" />
           <ul className="mt-10 flex flex-wrap justify-center gap-2">
@@ -183,7 +186,7 @@ export function HomePage() {
           </ul>
         </div>
       </section>
-    </>
+    </HomeStackedScroll>
   );
 }
 
