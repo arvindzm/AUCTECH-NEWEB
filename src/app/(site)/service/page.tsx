@@ -35,7 +35,7 @@ export default function ServicesPage() {
                     {s.key === "digital-marketing" ? (
                       <InteriorExteriorVisual src="img/Ditalmarket.gif" alt={s.image.alt} />
                     ) : s.key === "web-development" ? (
-                      <InteriorExteriorVisual src="img/web-design-animated.gif" alt={s.image.alt} />
+                      <InteriorExteriorVisual src="img/website.gif" alt={s.image.alt} />
                     ) : s.key === "3d-walkthrough" ? (
                       <WalkthroughCard3DVisual />
                     ) : s.key === "architectural-walkthrough" ? (
